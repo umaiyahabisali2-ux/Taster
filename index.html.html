@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Abiy</title> <a href="login.html"></a>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background-color: #000000;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111;
+    color: white;
+    padding: 15px 20px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE NAV */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #111;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+/* SLIDER */
+.slider {
+    position: relative;
+    max-width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.slide {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.active-slide {
+    display: flex;
+}
+
+/* BUTTON SLIDER */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* PRODUCT */
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.price {
+    color: blue;
+    font-weight: bold;
+}
+
+button {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: red;
+}
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    position: relative;
+    padding: 5px;
+    transition: 0.3s;
+}
+
+
+.nav-links a:hover {
+    color: #00c3ff;
+}
+
+
+.nav-links a.active {
+    color: #00c3ff;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #00c3ff;
+}
+
+
+.h2{color: white;}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Gamers Zone</h2>
+    <div class="nav-links" id="navLinks">
+        <a href="#">Home</a>
+        <a href="#">Product</a>
+        <a href="#">Best Seller</a>
+        <a href="#">Contact</a>
+        <a href="login.html" onclick="">Login</a>
+    </div>
+</div>
+
+<!-- SLIDER -->
+<div class="slider">
+    <div class="active-slide">
+        <img src="gamezone.png">
+    </div>
+    <div class="slide">
+        <img src="PS5-Games-Graphic_1200x1200.png">
+    </div>
+
+    <button class="prev" onclick="changeSlide(-1)">❮</button>
+    <button class="next" onclick="changeSlide(1)">❯</button>
+</div>
+
+<h2 style="padding-left:40px;">Featured Product</h2>
+
+<!-- PRODUK -->
+<section class="product-container">
+    
+    <div class="card">
+        <img src="MSELOG5890447__5.png">
+        <h3>Mouse</h3>
+        <p class="price">Rp 2.560.000</p>
+        <button>Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="2022-04-26-image-3.PNG">
+        <h3>Monitor</h3>
+        <p class="price">Rp 13.470.000</p>
+        <button>Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="keychron-v2-custom-mechanical-keyboard-with-qmk-via-1663401102043.png">
+        <h3>Keyboard</h3>
+        <p class="price">Rp 749.000</p>
+        <button>Beli</button>
+    </div>
+
+</section>
+
+<!-- PRODUK -->
+<section class="product-container">
+    
+    
+    <div class="card">
+        <img src="OIP.PNG">
+        <h3>Monitor</h3>
+        <p class="price">Rp 17.000.000</p>
+        <button>Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="ps5-pro-mockup-HD-scaled.png">
+        <h3>PS5</h3>
+        <p class="price">Rp 15.470.000</p>
+        <button>Beli</button>
+    </div>
+
+    <div class="card">
+        <img src="PS5-Games-Graphic_1200x1200.png">
+        <h3>Paket Game</h3>
+        <p class="price">Rp 2.049.000</p>
+        <button>Beli</button>
+    </div>
+
+</section>
+
+
+
+</body>
+</html>
